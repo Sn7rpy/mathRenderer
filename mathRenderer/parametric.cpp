@@ -28,3 +28,10 @@ Point Astroid(double t, double a) {
 
     return { x,y };
 }
+
+Point ParametricCircle(double t, double r)
+{
+    double x = r * std::sin(t);
+    double y = r * std::cos(t);
+    return { x,y };
+}

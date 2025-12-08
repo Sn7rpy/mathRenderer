@@ -45,6 +45,12 @@ public:
 	void run();
 };
 
+
+void DrawCartesianPlane(SDL_Renderer* renderer, Point origin, Point edge);
+
+void DrawOffsetGrid(SDL_Renderer* renderer, const int numLines, const int offset, Point edge);
+
+
 /*
 class MouseRenderer {
 private:

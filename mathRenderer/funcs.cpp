@@ -59,6 +59,15 @@ void DrawIndependentSpiral(SDL_Renderer* renderer, float speed, Point origin)
     iterator++;
 }
 
+void DrawCartesianPlane(SDL_Renderer* renderer, Point origin, Point edge)
+{
+
+
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    SDL_RenderLine(renderer, origin.x, 0, origin.x, edge.y);
+    SDL_RenderLine(renderer, 0, origin.y, edge.x, origin.y);
+}
+
 Spiral::Spiral(SDL_Renderer* renderer, double speed, Point origin, double phase) {
         iterator = 0;
         rndr = renderer;
@@ -70,6 +79,40 @@ void Spiral::run() {
         DrawRainbowSpiral(rndr, iterator, spd, orgn, chi);
         iterator++;
     }
+
+void DrawGrid(SDL_Renderer* renderer, const int numLines, int w, int h) {
+    
+    double w_step = (w) / numLines;
+    double h_step = (h) / numLines;
+
+
+    for (int n = 1; n < numLines; n++) {
+        double w_point = n * w_step;
+        double h_point = n * h_step;
+
+        SDL_RenderLine(renderer, w_point, 0, w_point, h);
+        SDL_RenderLine(renderer, 0, h_point, w, h_point);
+    }
+}
+
+void DrawOffsetGrid(SDL_Renderer* renderer, const int numLines, const int offset, Point edge) {
+    double w_step = (edge.x) / numLines;
+    double h_step = (edge.y) / numLines;
+    //have to fix this
+    //double w_points[numLines];
+    //double h_points[numLines];
+
+    for (int n = 0; n < numLines; n++) {
+        //w_points[n] = n * w_step;
+        //h_points[n] = n * h_step;
+    }
+
+    for (int n = 0; n < numLines; n++) {
+        int offset_n = (n + offset) % numLines;
+        //SDL_RenderLine(renderer, w_points[n], 0, w_points[offset_n], edge.y);
+        //SDL_RenderLine(renderer, 0, h_points[n], edge.x, h_points[offset_n]);
+    }
+}
 
 /*
 class MouseRenderer {
